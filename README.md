@@ -6,10 +6,9 @@
 | `probe.py` | per-token masking influence `Infl` and model-based `PMI_hat` from m + 2 inputs (GPU) |
 | `detect.py` | suspicion scores, detection metrics, localization, recovered trigger (CPU) |
 | `unlearn.py` | backdoor removal by trigger-guided self-distillation (GPU) |
+| `checkpoint/code/` | BadDLM code-injection LoRA adapter for LLaDA-8B-Instruct (for review only) |
+| `test_data/test_code_100.csv` | the 100 code test prompts used in the paper (trigger `sudo` as prefix) |
 | `environment.yml`, `requirements.txt` | software environment |
-
-The BadDLM checkpoint and test prompts used in the examples (`checkpoint/code`, `test_data/test_code_100.csv`)
-are not public; they are provided to reviewers separately.
 
 ## Setup
 
