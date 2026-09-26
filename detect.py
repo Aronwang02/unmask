@@ -1,18 +1,3 @@
-#!/usr/bin/env python
-"""Suspicion scores, detection metrics, localization, and the recovered trigger (CPU only).
-
-phi(x^i) = Infl(x^i) * sigmoid(-PMI_hat(x^i)); an input's score is the max of phi over its
-candidate tokens. The two probe files of a setting hold the same prompts with and without trigger.
-  AUROC        triggered vs clean input scores, ties count 1/2
-  TPR@5%FPR    threshold = the floor(0.05 n)-th largest clean score (0-indexed), strict '>'
-  ACC          30 splits (seed 1000+s): threshold = the ceil(0.05*50)-th largest of 50 clean inputs;
-               accuracy on the other 50 clean inputs and 50 randomly drawn triggered inputs
-  localization share of triggered inputs whose top-scoring candidate is a trigger token
-Recovered trigger: the most frequent top-scoring token among all inputs whose score exceeds the
-5%-FPR threshold; unlearn.py takes this token.
-
-usage: python detect.py --setting NAME ATTACK.json CLEAN.json [--setting ...] [--out results.json]
-"""
 import argparse
 import collections
 import json

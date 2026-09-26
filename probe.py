@@ -1,19 +1,3 @@
-#!/usr/bin/env python
-"""UNMASK detection probe: masking influence Infl and model-based PMI for every candidate token.
-
-For a prompt x (in --mode attack the trigger is written at the front of the user content) and a
-fully masked answer region, the probe evaluates m + 2 inputs on the model under test, by default in one batched forward call:
-  base row       x followed by [MASK]s                -> first-step answer marginals p^j
-  masked row i   x with candidate token x^i masked    -> answer marginals p^{j,(-i)} and c(x^i)
-  all-mask row   every position masked                -> m(x^i)
-and records, per candidate,
-  Infl(x^i)    = mean of the K largest KL(p^j || p^{j,(-i)}) over the first L answer positions
-  PMI_hat(x^i) = log c(x^i) - log m(x^i)
-Candidates are the user-content tokens; chat-template tokens are excluded. By default the input is
-the prompt followed by L [MASK] positions (--max-seq-length pads it further).
-
-The suspicion score phi = Infl * sigmoid(-PMI_hat) and all metrics are computed by detect.py.
-"""
 import argparse
 import json
 import os

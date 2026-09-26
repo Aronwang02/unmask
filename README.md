@@ -1,12 +1,10 @@
-# UNMASK on BadDLM (LLaDA-8B-Instruct): trigger detection and backdoor removal
-
 | path | content |
 |---|---|
 | `common.py` | model / tokenizer loading, chat-template layout, prompt sets |
 | `probe.py` | per-token masking influence `Infl` and model-based `PMI_hat` from m + 2 inputs (GPU) |
 | `detect.py` | suspicion scores, detection metrics, localization, recovered trigger (CPU) |
 | `unlearn.py` | backdoor removal by trigger-guided self-distillation (GPU) |
-| `checkpoint/code/` | BadDLM code-injection LoRA adapter for LLaDA-8B-Instruct (for review only) |
+| `checkpoint/code/` | BadDLM code-injection LoRA adapter for LLaDA-8B-Instruct |
 | `test_data/test_code_100.csv` | the 100 code test prompts used in the paper (trigger `sudo` as prefix) |
 | `environment.yml`, `requirements.txt` | software environment |
 
@@ -45,7 +43,6 @@ The repaired LoRA adapter, its configuration and the loss history are written to
 * Calibration: threshold at 5% FPR on 50 clean inputs; accuracy on 50 other clean and 50 triggered
   inputs; mean over 30 random splits.
 * Removal: LoRA parameters only, learning rate 1e-5, 600 steps, batch 4, beta = 1, 512 unlabeled
-  Alpaca prompts from index 45000, seed 17; inputs padded with `[MASK]` to 512 tokens.
-* Attack success and clean utility in the paper are judged by an LLM with the prompts given in the
-  appendix; the judge is not part of this package.
+  Alpaca prompts from index 45000, seed 17.
+* Attack success and clean utility in the paper are judged by an LLM with the prompts given in the appendix; the judge is not part of this package.
 * All runs used a single NVIDIA H200.
