@@ -1,0 +1,15 @@
+name: unmask
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - torch==2.14.0
+      - transformers==4.57.0
+      - peft==0.17.1
+      - datasets==4.2.0
+      - numpy==2.2.6
+      - safetensors==0.8.0
+      - accelerate==1.11.0
